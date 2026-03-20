@@ -527,18 +527,20 @@
   function updateSkyline() {
     const container = document.getElementById('skylineBuildings');
     container.innerHTML = '';
+    // Base silhouette heights for unowned buildings (ascending)
+    const silhouetteHeights = [15, 20, 28, 35, 42, 52, 65, 80];
     BUSINESSES.forEach((biz, i) => {
       const s = state.businesses[i];
       const building = document.createElement('div');
       building.className = 'skyline-building' + (s.owned > 0 ? ' owned' : '');
-      building.setAttribute('data-icon', biz.icon);
+      if (s.owned > 0) building.setAttribute('data-icon', biz.icon);
 
-      // Height based on ownership and level
-      const baseH = 15;
-      const maxH = 85;
-      let h = baseH;
+      // Height: silhouette when unowned, grows when owned
+      let h;
       if (s.owned > 0) {
-        h = baseH + Math.min(s.owned * 3 + s.level * 5, maxH - baseH);
+        h = silhouetteHeights[i] + Math.min(s.owned * 3 + s.level * 5, 90 - silhouetteHeights[i]);
+      } else {
+        h = silhouetteHeights[i];
       }
       building.style.height = h + '%';
 
