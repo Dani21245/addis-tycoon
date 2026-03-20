@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no, maximum-scale=1.0">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="theme-color" content="#1a0a00">
+  <title>ADDIS TYCOON</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <!-- Particle Canvas for tap effects -->
+  <canvas id="particleCanvas"></canvas>
+
+  <!-- Main App Container -->
+  <div id="app">
+    <!-- Weekly Challenge Banner -->
+    <div id="weeklyChallengeBar" class="weekly-bar hidden">
+      <div class="weekly-inner">
+        <span class="weekly-icon">&#127941;</span>
+        <span id="weeklyText">Earn 1M coins this week</span>
+        <div class="weekly-progress-bar">
+          <div id="weeklyProgressFill" class="weekly-progress-fill"></div>
+        </div>
+        <span id="weeklyProgressText">0%</span>
+      </div>
+    </div>
+
+    <!-- Top Bar -->
+    <header id="topBar">
+      <div id="topBarInner">
+        <div id="coinDisplay">
+          <span class="coin-icon">&#x1FA99;</span>
+          <span id="coinCount">0</span>
+        </div>
+        <div id="incomeDisplay">
+          <span id="incomePerSec">0/sec</span>
+        </div>
+        <div id="prestigeStars" title="Prestige Stars">
+        </div>
+      </div>
+      <div id="boostBar">
+        <button id="btnDoubleIncome" class="boost-btn gold-btn">&#9889; 2&times; Income &mdash; Watch Ad</button>
+      </div>
+    </header>
+
+    <!-- Tab Content Area -->
+    <main id="tabContent">
+      <!-- CITY TAB -->
+      <section id="tabCity" class="tab-panel active">
+        <div id="skylineContainer">
+          <div id="skylineSky"></div>
+          <div id="skylineBuildings"></div>
+          <div id="skylineGround"></div>
+        </div>
+        <div id="tapArea">
+          <div id="tapCircle">
+            <div id="tapCoinIcon">&#x1FA99;</div>
+            <div id="tapText">TAP!</div>
+          </div>
+        </div>
+        <div id="tapMultiplierDisplay"></div>
+      </section>
+
+      <!-- BUSINESSES TAB -->
+      <section id="tabBusinesses" class="tab-panel">
+        <h2 class="tab-title">Businesses</h2>
+        <div id="businessList"></div>
+      </section>
+
+      <!-- UPGRADES TAB -->
+      <section id="tabUpgrades" class="tab-panel">
+        <h2 class="tab-title">Upgrades</h2>
+        <div id="upgradeList"></div>
+        <div id="prestigeSection">
+          <div class="prestige-card">
+            <h3>&#11088; Start Over as a Legend</h3>
+            <p>Reset all progress but gain a <strong>permanent 10&times; multiplier</strong> and a golden star badge!</p>
+            <p id="prestigeRequirement"></p>
+            <button id="btnPrestige" class="prestige-btn" disabled>Prestige Now</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- ACHIEVEMENTS TAB -->
+      <section id="tabAchievements" class="tab-panel">
+        <h2 class="tab-title">&#127942; Achievements</h2>
+        <div id="achievementList"></div>
+      </section>
+
+      <!-- SHOP TAB -->
+      <section id="tabShop" class="tab-panel">
+        <h2 class="tab-title">&#128722; Shop</h2>
+        
+        <div id="shopFeatured" class="shop-section">
+          <h3>&#11088; Featured Deal</h3>
+          <div id="starterPackBanner" class="shop-item featured">
+            <div class="limited-badge">LIMITED TIME</div>
+            <div class="shop-item-title">&#128640; Starter Pack</div>
+            <div class="shop-item-desc">10&times; Your Coins + No Ads</div>
+            <button class="shop-buy-btn">$0.99</button>
+          </div>
+          <div class="shop-item featured">
+            <div class="shop-item-title">&#128081; Tycoon Pack</div>
+            <div class="shop-item-desc">Remove Ads + 100&times; multiplier + Golden City Skin</div>
+            <button class="shop-buy-btn">$4.99</button>
+          </div>
+        </div>
+
+        <div class="shop-section">
+          <h3>&#128683; Remove Ads</h3>
+          <div class="shop-item">
+            <div class="shop-item-title">No Ads Forever</div>
+            <div class="shop-item-desc">Remove all ads permanently</div>
+            <button class="shop-buy-btn">$2.99</button>
+          </div>
+        </div>
+
+        <div class="shop-section">
+          <h3>&#x1FA99; Coin Packs</h3>
+          <div class="coin-packs-grid">
+            <div class="shop-item coin-pack">
+              <div class="shop-item-title">Handful</div>
+              <div class="shop-item-desc">10,000 Coins</div>
+              <button class="shop-buy-btn">$0.99</button>
+            </div>
+            <div class="shop-item coin-pack">
+              <div class="shop-item-title">Bag</div>
+              <div class="shop-item-desc">50,000 Coins</div>
+              <button class="shop-buy-btn">$2.99</button>
+            </div>
+            <div class="shop-item coin-pack">
+              <div class="shop-item-title">Chest</div>
+              <div class="shop-item-desc">200,000 Coins</div>
+              <button class="shop-buy-btn">$4.99</button>
+            </div>
+            <div class="shop-item coin-pack">
+              <div class="shop-item-title">Vault</div>
+              <div class="shop-item-desc">1,000,000 Coins</div>
+              <button class="shop-buy-btn">$9.99</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="shop-section">
+          <h3>&#128142; VIP Pass</h3>
+          <div class="shop-item vip">
+            <div class="vip-badge">MONTHLY</div>
+            <div class="shop-item-title">VIP Pass</div>
+            <div class="shop-item-desc">2&times; all income forever + exclusive buildings</div>
+            <button class="shop-buy-btn">$9.99/mo</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- SETTINGS TAB -->
+      <section id="tabSettings" class="tab-panel">
+        <h2 class="tab-title">&#9881; Settings</h2>
+        <div class="settings-list">
+          <div class="settings-item">
+            <span>Sound Effects</span>
+            <label class="toggle-switch">
+              <input type="checkbox" id="toggleSound" checked>
+              <span class="toggle-slider"></span>
+            </label>
+          </div>
+          <div class="settings-item">
+            <span>Music</span>
+            <label class="toggle-switch">
+              <input type="checkbox" id="toggleMusic" checked>
+              <span class="toggle-slider"></span>
+            </label>
+          </div>
+          <div class="settings-item">
+            <span>Notifications</span>
+            <label class="toggle-switch">
+              <input type="checkbox" id="toggleNotifications" checked>
+              <span class="toggle-slider"></span>
+            </label>
+          </div>
+          <div class="settings-item">
+            <span>No Ads</span>
+            <button class="shop-buy-btn settings-buy">$2.99</button>
+          </div>
+          <div class="settings-item">
+            <button id="btnResetGame" class="reset-btn">Reset Game</button>
+          </div>
+          <div class="settings-item version-info">
+            <span>ADDIS TYCOON v1.0</span>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Bottom Navigation Tabs -->
+    <nav id="bottomNav">
+      <button class="nav-btn active" data-tab="tabCity">
+        <span class="nav-icon">&#127961;</span>
+        <span class="nav-label">City</span>
+      </button>
+      <button class="nav-btn" data-tab="tabBusinesses">
+        <span class="nav-icon">&#127978;</span>
+        <span class="nav-label">Business</span>
+      </button>
+      <button class="nav-btn" data-tab="tabUpgrades">
+        <span class="nav-icon">&#11014;</span>
+        <span class="nav-label">Upgrades</span>
+      </button>
+      <button class="nav-btn" data-tab="tabAchievements">
+        <span class="nav-icon">&#127942;</span>
+        <span class="nav-label">Awards</span>
+      </button>
+      <button class="nav-btn" data-tab="tabShop">
+        <span class="nav-icon">&#128722;</span>
+        <span class="nav-label">Shop</span>
+      </button>
+      <button class="nav-btn" data-tab="tabSettings">
+        <span class="nav-icon">&#9881;</span>
+        <span class="nav-label">Settings</span>
+      </button>
+    </nav>
+
+    <!-- Banner Ad Placeholder (shown when idle) -->
+    <div id="bannerAd" class="banner-ad hidden">
+      <div class="banner-ad-content">
+        <span>Ad Space</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODALS / POPUPS -->
+
+  <!-- Welcome Back Modal -->
+  <div id="modalWelcomeBack" class="modal hidden">
+    <div class="modal-overlay"></div>
+    <div class="modal-content welcome-back">
+      <h2>&#128075; Welcome Back!</h2>
+      <div id="welcomeBackCoins" class="welcome-coins">
+        <div class="coin-pile">&#x1FA99;&#x1FA99;&#x1FA99;</div>
+        <p>You earned <strong id="offlineEarnings">0</strong> while away!</p>
+      </div>
+      <div class="welcome-buttons">
+        <button id="btnCollectNormal" class="modal-btn">Collect</button>
+        <button id="btnCollectTriple" class="modal-btn gold-btn">&#127916; Watch Ad to Triple!</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Daily Login Modal -->
+  <div id="modalDailyLogin" class="modal hidden">
+    <div class="modal-overlay"></div>
+    <div class="modal-content daily-login">
+      <h2>&#128197; Daily Bonus!</h2>
+      <div id="dailyCalendar" class="daily-calendar"></div>
+      <div class="daily-reward-info">
+        <p>Today's Reward: <strong id="dailyRewardAmount">0</strong> coins!</p>
+      </div>
+      <div class="welcome-buttons">
+        <button id="btnClaimDaily" class="modal-btn">Claim</button>
+        <button id="btnClaimDailyDouble" class="modal-btn gold-btn">&#127916; Watch Ad to Double!</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Market Surge Modal -->
+  <div id="modalMarketSurge" class="modal hidden">
+    <div class="modal-overlay"></div>
+    <div class="modal-content market-surge">
+      <h2>&#128293; Market Surge!</h2>
+      <p id="surgeText">Your Hotel is booming!</p>
+      <p class="surge-detail">10&times; earnings for 5 minutes!</p>
+      <button id="btnCloseSurge" class="modal-btn gold-btn">Awesome!</button>
+    </div>
+  </div>
+
+  <!-- Milestone Modal -->
+  <div id="modalMilestone" class="modal hidden">
+    <div class="modal-overlay"></div>
+    <div class="modal-content milestone">
+      <h2 id="milestoneTitle">&#127881; Milestone!</h2>
+      <p id="milestoneText"></p>
+      <div id="confettiContainer"></div>
+      <button id="btnCloseMilestone" class="modal-btn gold-btn">Celebrate!</button>
+    </div>
+  </div>
+
+  <!-- Almost There Ad Prompt -->
+  <div id="modalAlmostThere" class="modal hidden">
+    <div class="modal-overlay"></div>
+    <div class="modal-content almost-there">
+      <h2>Almost There! &#128170;</h2>
+      <p id="almostThereText">You're so close to affording your next business!</p>
+      <div class="welcome-buttons">
+        <button id="btnAlmostThereAd" class="modal-btn gold-btn">&#127916; Watch Ad for +20% Boost</button>
+        <button id="btnAlmostThereClose" class="modal-btn">Not Now</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Prestige Ad Prompt -->
+  <div id="modalPrestigeAd" class="modal hidden">
+    <div class="modal-overlay"></div>
+    <div class="modal-content prestige-ad">
+      <h2>&#11088; Legendary Reset!</h2>
+      <p>You've prestiged! Want to keep your managers?</p>
+      <div class="welcome-buttons">
+        <button id="btnPrestigeKeepManagers" class="modal-btn gold-btn">&#127916; Watch Ad to Keep Managers</button>
+        <button id="btnPrestigeNoKeep" class="modal-btn">Continue Without</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Interstitial Ad Placeholder -->
+  <div id="modalInterstitial" class="modal hidden">
+    <div class="modal-overlay"></div>
+    <div class="modal-content interstitial">
+      <div class="interstitial-content">
+        <p>Ad Loading...</p>
+        <div class="interstitial-timer">
+          <span id="interstitialCountdown">5</span>s
+        </div>
+      </div>
+      <button id="btnCloseInterstitial" class="modal-btn" disabled>Close</button>
+    </div>
+  </div>
+
+  <!-- Surge Active Indicator -->
+  <div id="surgeIndicator" class="surge-indicator hidden">
+    <span>&#128293; SURGE ACTIVE</span>
+    <span id="surgeTimer">5:00</span>
+  </div>
+
+  <!-- 2x Boost Active Indicator -->
+  <div id="boostIndicator" class="boost-indicator hidden">
+    <span>&#9889; 2&times; BOOST ACTIVE</span>
+    <span id="boostTimer">2:00</span>
+  </div>
+
+  <script src="game.js"></script>
+</body>
+</html>
